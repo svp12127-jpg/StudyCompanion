@@ -1,0 +1,21 @@
+.calm-entry { background: #edf5f2; color: #193b36; border-radius: 18px; padding: 24px; text-align: center; }
+.calm-entry h2 { color: #193b36; font-size: 1.7rem; margin: 16px 0 8px; }
+.calm-entry p { color: #294b45; line-height: 1.5; }
+.calm-orb { width: 120px; height: 120px; margin: 12px auto 20px; border-radius: 50%; background: #b8dcd1; box-shadow: 0 0 0 16px #dceee8; }
+.calm-orb.breathing { animation: calm-breathe 10s ease-in-out infinite; }
+@keyframes calm-breathe { 0%, 100% { transform: scale(.7); } 40% { transform: scale(1); } }
+.calm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 20px 0; }
+.calm-entry button { min-height: 48px; padding: 12px 18px; border-radius: 12px; border: 1px solid #779f91; background: #fff; color: #193b36; font-size: 1rem; cursor: pointer; }
+.calm-entry button.calm-primary { background: #285c50; border-color: #285c50; color: #fff; font-weight: 700; }
+.calm-entry button:focus-visible, .calm-entry summary:focus-visible { outline: 3px solid #234f46; outline-offset: 3px; }
+.calm-entry details { text-align: left; margin-top: 20px; font-size: .9rem; }
+.calm-message { font-size: 1.4rem; }
+@media (prefers-reduced-motion: reduce) { .calm-orb.breathing { animation: none; } }
+.calm-videos { color: #edf5f2; }
+.calm-entry .calm-videos p { color: #edf5f2; }
+.calm-entry .calm-videos button[aria-pressed="true"] { color: #fff; background: #285c50; }
+.calm-orb.breathing.in { animation: calm-in 4s ease-in-out forwards; }
+.calm-orb.breathing.out { animation: calm-out 6s ease-in-out forwards; }
+@keyframes calm-in { from { transform: scale(.7); } to { transform: scale(1); } }
+@keyframes calm-out { from { transform: scale(1); } to { transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .calm-orb.breathing.in, .calm-orb.breathing.out { animation: none; } }

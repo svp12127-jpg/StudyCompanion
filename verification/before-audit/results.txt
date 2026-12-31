@@ -1,0 +1,1 @@
+Linux, Node 24. Tests, build and lint completed. Vite chunk warnings and npm environment warnings in logs. Chromium with mocked Puter responses checks prompts and mixed SQL and table rendering. Live reply quality and Windows execution unverified.

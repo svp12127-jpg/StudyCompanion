@@ -1,0 +1,120 @@
+.practice-view,
+.revision-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pv-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.pv-mode-card {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.pv-mode-card span {
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.pv-mode-card.is-selected {
+  border-color: var(--teal);
+  background: var(--bg-raised-hover);
+}
+
+.pv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.pv-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.pv-controls select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.pv-session {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pv-session-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pv-timer {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange);
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+}
+
+.rev-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rev-block h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.rev-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rev-card {
+  padding: 14px 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rev-actions {
+  display: flex;
+  gap: 8px;
+}

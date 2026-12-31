@@ -1,0 +1,55 @@
+.study-tools{position:sticky;top:0;background:var(--bg);z-index:5;margin-bottom:18px}
+.study-tools>nav{height:48px;display:flex;align-items:center;gap:6px;overflow:auto;border-bottom:1px solid var(--border)}
+.study-tools>nav button{white-space:nowrap;cursor:pointer;font-size:14px;padding:6px 12px;border-radius:20px;color:var(--text-soft)}
+.study-tools>nav button:first-child{color:var(--accent);font-weight:650}
+.study-tools>nav button[aria-label="I’m overwhelmed"]{color:#8ddcca}
+.study-tools>nav button:hover{background:var(--bg-raised)}
+.study-focus .study-tools{margin-bottom:0;padding:0 2%}
+.study-focus .focus-grid{height:calc(100dvh - 48px)}
+.tools-window{margin:auto;width:min(740px,96vw);max-height:90dvh;background:var(--bg);border:1px solid var(--border-strong);border-radius:20px;padding:0 22px 24px;color:inherit;line-height:1.55;overscroll-behavior:contain}
+.tools-window::backdrop{background:#080b10bc}
+.tool-top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);padding:14px 0;border-bottom:1px solid var(--border);z-index:1}
+.tools-window :is(p,h2,details),.exam-help p{margin:12px 0}
+.tools-window textarea,.exam-help textarea{width:100%;padding:14px;border:1px solid var(--border-strong);border-radius:12px;background:var(--bg-raised);color:inherit;resize:vertical}
+.general-log{max-height:38dvh;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+.general-log>div{padding:12px 16px;margin:10px 0;border-radius:16px}
+.general-log .user{background:var(--bg-raised);margin-left:10%}
+.general-log strong,.exam-help a{color:#8ddcca}
+.exam-help a{display:block;text-decoration:underline;padding:5px}
+.exam-help article{margin:16px 0}
+.urgent-guide{padding:12px;max-height:32dvh;overflow:auto;border:1px solid var(--accent);border-radius:14px}
+@media(max-width:540px){.study-tools>nav{gap:1px}.study-tools>nav button{font-size:12px;padding:4px}.tools-window{padding:0 14px 16px}}
+
+.study-tools>nav .connection-pill{margin-left:auto;font-size:12px;background:var(--bg-raised)}
+.study-tools [data-state="Connected"]{color:#85d6bc}
+.study-tools :is([data-state="Disconnected"],[data-state="Key missing"]){color:#ffb99c}
+.connection-state{overflow-wrap:anywhere}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.answer-code{background:#16171b;border:1px solid var(--border);border-radius:12px;margin:10px 0;overflow:hidden;max-width:100%}
+.answer-code header{display:flex;justify-content:space-between;color:var(--text-soft);font-size:13px;padding:8px 14px;background:var(--bg-raised)}
+.answer-code pre{padding:14px;overflow:auto;white-space:pre;line-height:1.55;tab-size:4}
+.answer>code{background:var(--bg-raised-hover);padding:2px 5px;border-radius:5px}
+.answer-math{font:1.12em Georgia,serif;white-space:pre-wrap}
+.answer-frac{display:inline-grid;text-align:center;vertical-align:middle;margin:0 .25em}
+.answer-frac span:first-child{border-bottom:1px solid}
+.sw-msg .message-menu,.sw-msg .message-sources{display:inline-block;margin-right:12px;vertical-align:top}
+.sw-msg .message-menu summary{list-style:none;letter-spacing:2px;font-size:12px;opacity:.75}
+.message-menu button{padding:6px 10px;font-size:13px}
+.sw-msg .message-sources[open]{display:block}
+.note-search{display:grid;gap:10px}
+.note-search input{border:1px solid var(--border);border-radius:8px;padding:10px;width:100%;background:var(--bg);color:inherit}
+.note-search pre{max-height:15rem;white-space:pre-wrap;overflow:auto}
+.exam-plan{width:100%}
+.exam-plan section{margin-top:16px}
+.exam-plan button{display:grid;grid-template-columns:100px 1fr;width:100%;gap:10px;text-align:left;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.exam-plan button span{color:var(--accent)}
+.study-tools .quiet-mode{max-width:590px;line-height:1.75}
+.quiet-mode .exam-help h2{margin-top:16px}
+@media(max-width:700px){
+.study-tools>nav{height:auto;min-height:44px;flex-wrap:wrap;padding:4px}
+.study-tools>nav button{font-size:12px;padding:5px 6px}
+.study-focus .main-inner{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh}
+.study-focus .main-inner .focus-grid{height:100%}
+.sw-msg{min-width:0}
+}
+.online-setup{padding:16px;border:1px solid var(--border);border-radius:16px;background:var(--bg-raised);line-height:1.45}.online-setup p{font-size:14px;margin:8px 0 12px}.online-setup small{color:var(--text-soft)}

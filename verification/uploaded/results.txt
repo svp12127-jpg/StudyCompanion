@@ -1,0 +1,3 @@
+Online tutor build. Node 24 on Linux. npm test (12 scripts), npm run lint and npm run build exited 0. Vite reports a large PDF reader chunk. npm reports a host proxy warning.
+Chromium with a simulated Puter SDK: connection test, general tutor, Companion Chat and text lecture upload and question, chat separation check, quota notice and refresh with lecture retained.
+Chromium direct SDK request failed in this environment. An independently fetched SDK loaded through request interception exposed the expected chat and sign-in methods. The popup failed to reach the sign-in page. Authenticated model output, provider billing behaviour and Windows launch unverified. Older logs under previous refer only to the previous build.

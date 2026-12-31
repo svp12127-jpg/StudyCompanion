@@ -1,0 +1,26 @@
+import './ProgressMeter.css'
+
+type ProgressMeterProps = {
+  value: number
+  label?: string
+}
+
+export function ProgressMeter({
+  value,
+  label = 'Sections completed',
+}: ProgressMeterProps) {
+  const clamped = Math.max(0, Math.min(100, Math.round(value)))
+
+  return (
+    <div
+      className="meter"
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={clamped}
+    >
+      <span className="meter-fill" style={{ width: `${clamped}%` }} />
+    </div>
+  )
+}

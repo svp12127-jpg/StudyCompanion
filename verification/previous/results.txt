@@ -1,0 +1,4 @@
+StudyCompanion 2 workspace update. Linux with Node 24.24.0.
+npm test (11 scripts), npm run lint and npm run build all exited 0. Vite warns about PDF reader chunk size. npm reports a host proxy configuration warning.
+Headless Chromium launched against the bundled build through server/desktop.mjs. Verified streaming with mocked server-sent events, a mocked lecture response, PDF drop into a separate lecture, width change to 50%, chat search, two mix toggles, focus panel, missing-key diagnostics and dashboard width at 390 pixels.
+No live model credentials used. Windows launch, actual YouTube playback, audio quality and long-duration backups or reminders have not been verified. Previous proxy log retained for reference only.

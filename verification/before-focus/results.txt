@@ -1,0 +1,3 @@
+AI session repair. Node 24 Linux. npm test (12 scripts), npm run lint and npm run build exited 0. See logs for Vite chunk and npm configuration warnings.
+Chromium simulated provider checks passed for general tutor, expired account, draft retention, reauthentication, companion chat, lecture upload and chat, context isolation, reload, and migration from a saved keyless proxy.
+Bundled Puter client loaded in Chromium. Sign-in popup opened but its external page was unreachable here. Windows, provider account authentication, billing and a live AI response are unverified. Prior verification logs are historical.

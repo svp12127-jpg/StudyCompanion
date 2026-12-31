@@ -1,0 +1,1 @@
+Focus sessions build. Linux with Node 24. Tests, lint and production build passed. Vite reports large chunks and a static/dynamic import warning. npm reports a host proxy configuration warning. Previous logs retained separately. Windows launch and audible chimes have not been verified.

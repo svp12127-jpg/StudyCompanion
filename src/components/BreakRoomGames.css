@@ -1,0 +1,153 @@
+/* Mini games. Uses the app's own colour tokens; Break Room accent is --br-accent (orange). */
+.br-games-wrap { display: flex; flex-direction: column; gap: 16px; }
+.br-game-stage [hidden] { display: none !important; }
+
+.br-game-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.br-pill {
+  padding: 5px 11px; border: 1px solid var(--border); border-radius: 999px;
+  color: var(--text-soft); font-size: 12.5px; cursor: pointer; white-space: nowrap;
+}
+.br-pill:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.br-pill[aria-current='true'] { border-color: var(--br-accent, var(--orange)); background: rgba(226,170,114,0.13); color: var(--text); }
+
+.br-game-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.br-game-card {
+  display: flex; flex-direction: column; gap: 3px; width: 100%; height: 100%; padding: 14px 16px;
+  border: 1px solid var(--border); border-radius: var(--radius); text-align: left; cursor: pointer;
+}
+.br-game-card:hover { background: rgba(226,170,114,0.06); border-color: var(--border-strong); }
+.br-game-card-title { font-family: var(--serif); font-size: 18px; }
+.br-game-card-tag { color: var(--text-muted); font-size: 13px; }
+
+.br-game-box {
+  display: flex; flex-direction: column; gap: 14px; padding: 16px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-raised);
+}
+.br-game-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 16px; }
+.br-game-head h3 { font-family: var(--serif); font-size: 21px; font-weight: 500; }
+.br-game-head > div:first-child { max-width: 30rem; }
+.br-muted { color: var(--text-muted); font-size: 13.5px; margin-top: 2px; }
+.br-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.br-status { min-height: 1.5em; color: var(--text-soft); font-size: 14px; }
+.br-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.br-toggle {
+  padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; line-height: 1.2; cursor: pointer; color: var(--text-soft);
+}
+.br-toggle:hover { background: rgba(255,255,255,0.05); }
+.br-toggle[aria-pressed='true'] { border-color: var(--br-accent, var(--orange)); background: rgba(226,170,114,0.15); color: var(--text); }
+.br-games-wrap .button:disabled { opacity: 0.45; cursor: default; }
+
+.br-input {
+  width: 9rem; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 6px;
+  background: var(--bg); color: var(--text); font: inherit; letter-spacing: 0.2em; text-transform: uppercase;
+}
+
+/* Focusable boards get a clear ring so keyboard players can see where the keys go. */
+.br-2048-grid:focus-visible, .br-maze-grid:focus-visible { outline: 2px solid var(--br-accent, var(--orange)); outline-offset: 3px; }
+
+/* ---- Sudoku ---- */
+.br-sudoku-grid { display: grid; grid-template-columns: repeat(9, 1fr); width: min(100%, 25rem); border: 2px solid var(--border-strong); }
+.br-sudoku-cell {
+  width: 100%; aspect-ratio: 1; min-width: 0; padding: 0; text-align: center; font: inherit; font-size: clamp(15px, 4.5vw, 20px);
+  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 0; caret-color: transparent;
+}
+.br-sudoku-cell.is-fixed { background: rgba(255,255,255,0.06); font-weight: 700; }
+.br-sudoku-cell.is-wrong { background: rgba(226,160,174,0.25); color: var(--rose); }
+.br-sudoku-cell.br-box-r { border-right: 2px solid var(--border-strong); }
+.br-sudoku-cell.br-box-b { border-bottom: 2px solid var(--border-strong); }
+.br-sudoku-cell:focus { outline: 2px solid var(--br-accent, var(--orange)); outline-offset: -2px; position: relative; }
+
+/* ---- Word search ---- */
+.br-ws-layout { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.br-ws-grid { display: grid; gap: 3px; width: min(100%, 24rem); }
+.br-ws-cell {
+  aspect-ratio: 1; min-width: 0; border: 1px solid var(--border); border-radius: 5px; background: var(--bg);
+  font-size: clamp(13px, 3.8vw, 17px); font-weight: 600; cursor: pointer;
+}
+.br-ws-cell:hover { background: rgba(255,255,255,0.07); }
+.br-ws-cell.is-sel { background: rgba(142,176,228,0.35); border-color: var(--blue); }
+.br-ws-cell.is-found { background: rgba(116,196,187,0.28); border-color: var(--teal); }
+.br-ws-cell.is-hint { outline: 2px dashed var(--br-accent, var(--orange)); outline-offset: -2px; }
+.br-ws-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; min-width: 8rem; }
+.br-ws-words li { font-size: 14px; letter-spacing: 0.05em; color: var(--text-soft); }
+.br-ws-words li.is-found { text-decoration: line-through; color: var(--text-muted); }
+
+/* ---- 2048 ---- */
+.br-2048-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 22rem);
+  padding: 8px; border-radius: var(--radius); background: rgba(255,255,255,0.05); touch-action: none;
+}
+.br-2048-tile {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 6px;
+  background: rgba(255,255,255,0.05); font-weight: 700; font-size: clamp(18px, 6vw, 28px); color: #1b1c1f;
+}
+.br-2048-tile.v-2 { background: #efe6d6; } .br-2048-tile.v-4 { background: #ecdcb8; }
+.br-2048-tile.v-8 { background: #f0b27a; } .br-2048-tile.v-16 { background: #ee9a62; }
+.br-2048-tile.v-32 { background: #ec8266; } .br-2048-tile.v-64 { background: #e86a56; color: #fff; }
+.br-2048-tile.v-128 { background: #e8cf72; } .br-2048-tile.v-256 { background: #e6c85a; }
+.br-2048-tile.v-512 { background: #e4c042; } .br-2048-tile.v-1024 { background: #74c4bb; font-size: clamp(15px, 5vw, 22px); }
+.br-2048-tile.v-2048 { background: #8eb0e4; font-size: clamp(15px, 5vw, 22px); }
+.br-2048-tile.v-4096 { background: #b7a4e6; font-size: clamp(15px, 5vw, 22px); }
+.br-dpad { display: flex; gap: 6px; }
+.br-dpad .button { min-width: 44px; min-height: 40px; }
+
+/* ---- Memory ---- */
+.br-memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(100%, 24rem); }
+.br-memory-card {
+  aspect-ratio: 1; border: 1px solid var(--border-strong); border-radius: 8px; background: rgba(255,255,255,0.06);
+  font-size: clamp(22px, 7vw, 32px); cursor: pointer;
+}
+.br-memory-card:hover { background: rgba(255,255,255,0.1); }
+.br-memory-card.is-open { background: var(--bg); }
+.br-memory-card.is-matched { border-color: var(--teal); background: rgba(116,196,187,0.16); }
+
+/* ---- Tic-tac-toe ---- */
+.br-ttt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(100%, 16rem); }
+.br-ttt-cell {
+  aspect-ratio: 1; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg);
+  font-family: var(--serif); font-size: clamp(28px, 9vw, 40px); cursor: pointer;
+}
+.br-ttt-cell:hover:not(:disabled) { background: rgba(255,255,255,0.07); }
+.br-ttt-cell:disabled { cursor: default; }
+.br-ttt-cell.is-win { background: rgba(116,196,187,0.25); border-color: var(--teal); }
+
+/* ---- Trivia ---- */
+.br-trivia-q { font-family: var(--serif); font-size: 19px; text-wrap: pretty; }
+.br-trivia-opts { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.br-chip { padding: 11px 14px; border: 1px solid var(--border-strong); border-radius: 8px; text-align: left; cursor: pointer; }
+.br-chip:hover:not(:disabled) { background: rgba(255,255,255,0.06); }
+.br-chip:disabled { cursor: default; color: var(--text-soft); }
+.br-chip.is-correct { border-color: var(--teal); background: rgba(116,196,187,0.2); color: var(--text); }
+.br-chip.is-missed { border-color: var(--border-strong); background: rgba(226,160,174,0.12); }
+
+/* ---- Maze ---- */
+.br-maze-grid { display: grid; width: min(100%, 26rem); border: 2px solid var(--border-strong); background: var(--bg); touch-action: none; }
+.br-maze-cell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: clamp(9px, 2.6vw, 15px); line-height: 1; color: var(--br-accent, var(--orange)); }
+.br-maze-cell.is-wall { background: #3a3b42; }
+.br-maze-cell.is-player { color: var(--blue); }
+
+/* ---- Nonogram ---- */
+.br-nono { display: grid; gap: 3px; width: min(100%, 22rem); align-items: stretch; }
+.br-nono-clue { display: flex; color: var(--text-soft); font-size: 13px; font-weight: 600; }
+.br-nono-col-clue { flex-direction: column; justify-content: flex-end; align-items: center; gap: 1px; }
+.br-nono-row-clue { justify-content: flex-end; align-items: center; padding-right: 6px; white-space: nowrap; }
+.br-nono-cell { aspect-ratio: 1; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg); color: var(--text-muted); cursor: pointer; font-size: 14px; }
+.br-nono-cell:hover { background: rgba(255,255,255,0.08); }
+.br-nono-cell.is-filled { background: var(--br-accent, var(--orange)); border-color: transparent; }
+
+/* ---- Word guess ---- */
+.br-wordle-rows { display: flex; flex-direction: column; gap: 6px; }
+.br-wordle-row { display: grid; grid-template-columns: repeat(5, minmax(0, 3rem)); gap: 6px; }
+.br-wordle-cell {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong);
+  border-radius: 6px; font-weight: 700; font-size: 20px; text-transform: uppercase;
+}
+.br-wordle-cell.is-exact { background: #4f8f6a; border-color: transparent; color: #fff; }
+.br-wordle-cell.is-near { background: #b88a2e; border-color: transparent; color: #fff; }
+.br-wordle-cell.is-miss { background: rgba(255,255,255,0.08); color: var(--text-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .br-memory-card, .br-ws-cell, .br-2048-tile { transition: background-color 0.15s ease; }
+}

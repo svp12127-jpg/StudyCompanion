@@ -1,0 +1,23 @@
+StudyCompanion focused audit against StudyCompanion-Concise.zip
+Linux, Node 24.24.0, npm 11.21.3
+npm test passed (exit 0), including three added regression checks.
+npm run lint passed (exit 0). npm run build passed (exit 0).
+npm reported a host http-proxy configuration warning. Vite reported large
+chunks for the Puter client and PDF reader. No warning thresholds changed.
+
+Headless Chromium, extracted production build, local server, synthetic data.
+390px page widths checked for Practice, Revision, Progress, Settings and Dashboard.
+The mobile sidebar remained available after collapsing desktop navigation.
+TXT upload, completion, reload, malformed JSON rejection, local snapshot,
+cancelled and confirmed restore checked. Injected an IndexedDB write error
+and checked rollback and retry. Blocked storage access showed a recovery page.
+In browser.log, arrays for storage have section count, original file count,
+snapshot count and the first section's completion flag, in that order.
+
+Fresh profile dashboard JS resource bytes (decoded, not transfer compression)
+before 972864, after 334051. Tutor then loads the SDK and helper. Existing
+Puter sessions can still load the SDK at startup. These are resource sizes,
+not latency measurements. Browser checks used a signed-out stub except
+the client loading check, which blocked external traffic.
+No Windows execution, live AI replies, provider sign-in, third-party integrations,
+or real device accessibility testing. Past verification subfolders are historical.
